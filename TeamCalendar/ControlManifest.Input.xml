@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="EngagementHub" constructor="TeamCalendar" version="0.0.6" display-name-key="TeamCalendar" description-key="TeamCalendar description" control-type="virtual" >
+    <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
+    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
+    Example1:
+      <external-service-usage enabled="true">
+        <domain>www.Microsoft.com</domain>
+      </external-service-usage>
+    Example2:
+      <external-service-usage enabled="false">
+      </external-service-usage>
+    -->
+    <external-service-usage enabled="false">
+      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
+      <domain></domain>
+      <domain></domain>
+      -->
+    </external-service-usage>
+    <!-- dataset node represents a set of entity records on CDS; allow more than one datasets -->
+    <data-set name="eventDataSet" display-name-key="Event Dataset">
+      <!-- Просимо систему дати нам доступ до таких колонок івенту: -->
+      <property-set name="eventTitle" display-name-key="Event Title" of-type="SingleLine.Text" usage="bound" required="true" />
+      <property-set name="eventStartDate" display-name-key="Start Date" of-type="DateAndTime.DateAndTime" usage="bound" required="true" />
+      <property-set name="eventEndDate" display-name-key="End Date" of-type="DateAndTime.DateAndTime" usage="bound" required="true" />
+      <property-set name="eventType" display-name-key="Event Type" of-type="OptionSet" usage="bound" required="false" />
+      <property-set name="eventColor" display-name-key="Event Color" description-key="Hex color code for the event" of-type="SingleLine.Text" usage="bound" required="false" />
+    </data-set>
+    <property name="ClickX" display-name-key="Click X" description-key="X coordinate" of-type="Whole.None" usage="output" />
+    <property name="ClickY" display-name-key="Click Y" description-key="Y coordinate" of-type="Whole.None" usage="output" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <!-- UNCOMMENT TO ADD MORE RESOURCES
+      <css path="css/TeamCalendar.css" order="1" />
+      <resx path="strings/TeamCalendar.1033.resx" version="1.0.0" />
+      -->
+    </resources>
+    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+    <feature-usage>
+      <uses-feature name="Device.captureAudio" required="true" />
+      <uses-feature name="Device.captureImage" required="true" />
+      <uses-feature name="Device.captureVideo" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="true" />
+      <uses-feature name="Device.pickFile" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+    -->
+  </control>
+</manifest>

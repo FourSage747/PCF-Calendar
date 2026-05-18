@@ -1,13 +1,11 @@
 import * as React from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import * as moment from "moment";
-// Імпортуємо базові стилі календаря
 import "react-big-calendar/lib/css/react-big-calendar.css";
 
 // Налаштовуємо локалізатор дат
 const localizer = momentLocalizer(moment);
 
-// Описуємо, як має виглядати одна подія
 export interface ICalendarEvent {
   id: string;
   title: string;
@@ -29,15 +27,14 @@ export const CalendarApp: React.FC<ICalendarAppProps> = ({
   onEventClick,
 }) => {
   const customEventPropGetter = (event: ICalendarEvent) => {
-    // Тут ти береш колір, який прийшов з Power Apps через твій маніфест
     console.log(event)
-    const backgroundColor = event.color ?? "#3174ad"; // Дефолтний синій
+    const backgroundColor = event.color ?? "#3174ad";
 
     return {
       style: {
         backgroundColor: backgroundColor,
         border: "none",
-        color: "white", // Колір тексту
+        color: "white",
       },
     };
   };

@@ -16,10 +16,9 @@ export class TeamCalendar implements ComponentFramework.ReactControl<
     state: ComponentFramework.Dictionary,
   ): void {
     this.context = context;
-    this.notifyOutputChanged = notifyOutputChanged; // Зберігаємо посилання на цю функцію
+    this.notifyOutputChanged = notifyOutputChanged;
   }
 
-  // Зверни увагу: тепер функція повертає React.ReactElement, а не void
   public updateView(
     context: ComponentFramework.Context<IInputs>,
   ): React.ReactElement {
@@ -54,7 +53,7 @@ export class TeamCalendar implements ComponentFramework.ReactControl<
 
         eventsList.push({
           id: recordId,
-          title: record.getFormattedValue(titleCol) || "Без назви",
+          title: record.getFormattedValue(titleCol) || "No value",
           start: new Date(rawStart),
           end: new Date(rawEnd),
           color: colorCol ? record.getValue(colorCol) as string : undefined,
@@ -75,13 +74,10 @@ export class TeamCalendar implements ComponentFramework.ReactControl<
     const dataset = this.context.parameters.eventDataSet;
     const record = dataset.records[event.id];
 
-    // Запам'ятовуємо координати кліку (додаємо трохи пікселів, щоб віконце не перекривало курсор)
-    // Ми використовуємо MouseEvent для доступу до clientX/clientY
     const nativeEvent = e.nativeEvent as MouseEvent;
     this.clickX = nativeEvent.clientX;
     this.clickY = nativeEvent.clientY;
 
-    // Кажемо Power Apps: "Дані змінилися, забирай нові координати!"
     this.notifyOutputChanged();
 
     if (record) {
